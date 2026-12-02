@@ -24,6 +24,10 @@ from analyzer import get_all_prices, analyze, predict_market, reg_plotter, get_u
 from scraper import remove_card_data, scrape_all
 
 
+# Partially AI generated class with AI assisted writing here and there. 
+# All uses of AI are referenced in comments above individual methods
+# Main application class responsible for managing the GUI,
+# coordinating data collection and analysis, and handling user interactions.
 class PriceTrackerApp:
 
     def __init__(self, root):
@@ -40,35 +44,29 @@ class PriceTrackerApp:
         self.market_prediction = {}
 
 
-        #following attributes are used for a background thread to do the webscraping on:
+        #following attributes are shared and updated between threads using callbacks:
         #boolean to set the proper state of the app when scraping/not scraping
         self.is_scraping = False
-
         #lock for the thread to prevent simultaneous access to shared scraping attributes
         self.scrape_lock = threading.Lock()
-
         #holds the status message sent from scraper
         self.scrape_message = ""
-
         #number of cards scraped/processed
         self.scrape_completed = 0
-
         #total number of cards to scrape/process
         self.scrape_total = 0
-
         #boolean to show if scraping has finished or not
         self.scrape_finished = False
-
         #Stores exceptions from scraping
         self.scrape_error = None
 
 
-        #sets app window title, initial launch size, and minimum size
+        #sets app window title, initial launch size, and minimum size - AI assisted
         self.root.title("Pokémon Price Tracker")
         self.root.geometry("1200x1000")
         self.root.minsize(950, 800)
 
-        # Color palette
+        #AI - Color palette
         self.background = "#111827"
         self.surface = "#1E293B"
         self.border = "#334155"
@@ -80,7 +78,7 @@ class PriceTrackerApp:
 
         self.root.configure(bg=self.background)
 
-        #Build the GUI when app is created in main
+        #AI - Build the GUI when app is created in main
         self.configure_styles()
         self.create_header()
         self.create_toolbar()
@@ -90,7 +88,7 @@ class PriceTrackerApp:
         #Loads data from existing cards.txt and price_history.csv, updates GUI with # of tracked cards, performs regression, predictions, and market predictions on dataset if available
         self.refresh_data()
 
-        #register window closing event - allows for override of function handling exiting app (clicking the X)
+        #register window closing event - allows for override of function handling exiting app (clicking the X) - AI generated
         self.root.protocol("WM_DELETE_WINDOW", self.close_application)
 
 
@@ -144,7 +142,7 @@ class PriceTrackerApp:
             self.scrape_total = total
 
 
-    # Prevents the application from closing during an active scraping operation
+    #AI - Prevents the application from closing during an active scraping operation
     def close_application(self):
 
         if self.is_scraping:
@@ -826,7 +824,7 @@ class PriceTrackerApp:
 
         self.display_regression_graph(card)
         self.bind_analysis_mousewheel(self.card_details)
-        
+
 
     #AI - displays the regression graph from reg_plotter() into the GUI
     def display_regression_graph(self, card):

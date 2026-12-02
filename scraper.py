@@ -177,7 +177,7 @@ def remove_card_data(card_set, card_number):
 #handles different potential HTTP errors and reports number of successful and failed scrapes.
 def scrape_all(cards, message_callback=None, progress_callback=None):
 
-    #replaces print with report. prints message to terminal and sends message to message_callback for use in main thread and GUI
+    #wraps print within report. prints message to terminal and sends message to message_callback for use in main thread GUI updating
     def report(message):
         print(message)
 
