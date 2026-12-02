@@ -385,7 +385,7 @@ class PriceTrackerApp:
             ]
         )
 
-
+    #AI - creates the header
     def create_header(self):
 
         header = ttk.Frame(self.root, padding=(25, 10))
@@ -403,7 +403,7 @@ class PriceTrackerApp:
             style="Subtitle.TLabel"
         ).pack(anchor="w")
 
-
+    #AI - creates toolbar at the top
     def create_toolbar(self):
 
         toolbar = ttk.Frame(self.root, padding=(25, 5))
@@ -431,7 +431,7 @@ class PriceTrackerApp:
         )
         self.tracked_count.pack(side="right")
 
-
+    #AI - creates the tabs and tab behaviors
     def create_tabs(self):
 
         self.notebook = ttk.Notebook(self.root)
@@ -467,7 +467,7 @@ class PriceTrackerApp:
 
         self.notebook.select(self.manage_tab)
 
-
+    #AI - creates status bar for scraping
     def create_status_bar(self):
 
         status_bar = ttk.Frame(self.root, padding=(25, 10))
@@ -486,7 +486,7 @@ class PriceTrackerApp:
             style="Subtitle.TLabel"
         ).pack(side="right")
 
-        
+    #AI - creates the market overview tab contents
     def create_market_overview(self):
 
         # Clear existing widgets before rebuilding the tab
@@ -593,15 +593,58 @@ class PriceTrackerApp:
             wraplength=850
         ).pack(anchor="w", pady=20)
 
-
+    #AI - creates the card analysis tab contents
     def create_card_analysis(self):
 
         # Clear existing widgets
         for widget in self.analysis_tab.winfo_children():
             widget.destroy()
 
-        container = ttk.Frame(self.analysis_tab, padding=15)
-        container.pack(fill="both", expand=True)
+        # Create a scrollable canvas for the Card Analysis tab
+        canvas = tk.Canvas(
+            self.analysis_tab,
+            background=self.background,
+            highlightthickness=0
+        )
+
+        self.analysis_canvas = canvas
+
+        page_scrollbar = ttk.Scrollbar(
+            self.analysis_tab,
+            orient="vertical",
+            command=canvas.yview
+        )
+
+        canvas.configure(yscrollcommand=page_scrollbar.set)
+
+        page_scrollbar.pack(side="right", fill="y")
+        canvas.pack(side="left", fill="both", expand=True)
+
+        # Create the container inside the scrollable canvas
+        container = ttk.Frame(canvas, padding=15)
+
+        canvas_window = canvas.create_window(
+            (0, 0),
+            window=container,
+            anchor="nw"
+        )
+
+        # Update the scrollable area when the content changes
+        container.bind(
+            "<Configure>",
+            lambda event: canvas.configure(
+                scrollregion=canvas.bbox("all")
+            )
+        )
+
+        # Keep the container width equal to the canvas width
+        canvas.bind(
+            "<Configure>",
+            lambda event: canvas.itemconfigure(
+                canvas_window,
+                width=event.width
+            )
+        )
 
         ttk.Label(
             container,
@@ -644,7 +687,33 @@ class PriceTrackerApp:
             self.card_dropdown.current(0)
             self.display_card_analysis()
 
+        self.bind_analysis_mousewheel(canvas)
 
+    #AI - Scroll the Card Analysis page using the mouse wheel
+    def scroll_analysis_page(self, event):
+
+        canvas = self.analysis_canvas
+
+        if canvas.bbox("all")[3] > canvas.winfo_height():
+            canvas.yview_scroll(
+                -int(event.delta / 120),
+                "units"
+            )
+
+        return "break"
+
+    #AI - Bind mouse-wheel scrolling to Card Analysis widgets
+    def bind_analysis_mousewheel(self, widget):
+
+        if isinstance(widget, (ttk.Combobox, ttk.Scrollbar)):
+            return
+
+        widget.bind("<MouseWheel>", self.scroll_analysis_page)
+
+        for child in widget.winfo_children():
+            self.bind_analysis_mousewheel(child)
+            
+    #AI - displays to the card analysis tab
     def display_card_analysis(self, event=None):
 
         selected_index = self.card_dropdown.current()
@@ -756,10 +825,13 @@ class PriceTrackerApp:
                 ).grid(row=row, column=column, pady=2)
 
         self.display_regression_graph(card)
+        self.bind_analysis_mousewheel(self.card_details)
+        
 
-    #displays the regression graph from reg_plotter() into the GUI
+    #AI - displays the regression graph from reg_plotter() into the GUI
     def display_regression_graph(self, card):
 
+        #calls the reg_plotter function in analyzer.py to create a figure object of the graph
         fig = reg_plotter(
             card["x_values"],
             card["y_values"],
@@ -768,6 +840,8 @@ class PriceTrackerApp:
             card["weighted_m"],
             card["weighted_b"]
         )
+
+        fig.set_size_inches(10, 5)
 
         # Apply dark theme to the graph
         fig.set_facecolor(self.surface)
@@ -806,11 +880,8 @@ class PriceTrackerApp:
             master=self.card_details
         )
 
-        self.graph_canvas.get_tk_widget().pack(
-            fill="both",
-            expand=True
-        )
-
+        self.graph_canvas.get_tk_widget().configure(height=500)
+        self.graph_canvas.get_tk_widget().pack(fill="x")
         self.graph_canvas.draw_idle()
 
     #AI GENERATED METHOD:
@@ -1143,7 +1214,7 @@ class PriceTrackerApp:
         bind_mousewheel(canvas)
 
 
-
+    #Some AI assistance
     #removes card from tracked cards after prompting user for confirmation (cards.txt)
     #does not remove historical pricing data (price_history.csv)
     def remove_selected_card(self):
@@ -1196,6 +1267,7 @@ class PriceTrackerApp:
             text=f"{card_name} removed from tracked cards."
         )
 
+    #Some AI assistance
     #adds card to the tracked card list (cards.txt), does not add card to price_history.csv, thats done through scraping
     def add_new_card(self):
 
@@ -1266,7 +1338,7 @@ class PriceTrackerApp:
             text=f"{card_name} added to tracked cards."
         )
 
-    #removes card data from price_history.csv after prompting user for confirmation
+    #AI - removes card data from price_history.csv after prompting user for confirmation
     def delete_historical_data(self):
 
         selected_index = self.history_dropdown.current()
@@ -1411,11 +1483,11 @@ class PriceTrackerApp:
             finished = self.scrape_finished
             error = self.scrape_error
 
-        #update GUI with the latest scraping information
+        #update GUI with the latest scraping information - AI assisted
         self.status_label.configure(text=message)
         self.progress_bar.configure(value=completed, maximum=total)
 
-        #continue checking progress every 100 miliseconds if scraping is still running
+        #continue checking progress every 100 miliseconds if scraping is still running - AI assisted
         if not finished:
             self.root.after(100, self.check_scrape_progress)
             return
@@ -1425,7 +1497,7 @@ class PriceTrackerApp:
         self.refresh_data()
         self.scrape_button.configure(state="normal")
 
-        #report the outcome of the scraping. updates the labels in the GUI based on finished scraping status
+        #report the outcome of the scraping. updates the labels in the GUI based on finished scraping status - AI assisted
         if error is not None:
             self.status_label.configure(text="Scraping failed.")
             messagebox.showerror("Scraping Error", error)
