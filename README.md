@@ -15,7 +15,6 @@ Much of the code in main.py and some parts as noted by comments in the code were
 using ChatGPT or written with assistance from ChatGPT (primarily GUI elements and specifically the webscraping re code). 
 The backend (cardlist_manager.py, scraper.py, and analyzer.py) and parts of main.py, save for when noted in the comments,
 were written by the creator. Permission was granted by the instructor to use AI for aspects of project that were not covered in class.
-Also used AI for assistance in writing this README since that was not covered and I have not done one before.
 
 
 
@@ -58,25 +57,6 @@ trends of the cards analyzed by the program.
 
 
 
-## Features
-
-- Web scraping of historical Pokémon card pricing data.
-- Local storage of historical pricing data using CSV files.
-- Duplicate historical data prevention.
-- Monthly pricing data caching to reduce unnecessary requests.
-- Linear and weighted linear regression implemented manually.
-- Individual card price predictions for 30, 90, and 180 days.
-- Aggregate market trend predictions.
-- Historical pricing and regression graphs using Matplotlib.
-- Ability to add and remove tracked cards.
-- Ability to permanently delete stored historical pricing data.
-- Background threading to keep the GUI responsive during scraping.
-- Thread synchronization using a lock.
-- Interactive graphical user interface using Tkinter.
-
-
-
-
 ## To Launch the Application
 
 Ensure main.py, cardlist_manager.py, scraper.py, and analyzer.py are all in the same folder.
@@ -90,54 +70,6 @@ It is not necessary to include cards.txt or price_history.csv to run the app.
 - Included in the github repository will be a copy of cards.txt for testing purposes. A copy of price_history.csv
     will not be included in the github repository as distribution of scraped data from PriceCharting is against their
     Terms of Service.
-
-
-
-
-#### AI-Generated Part of the README:
-
-## To Use the Application
-
-The application is organized into three tabs:
-
-### Manage Cards
-
-- View the current list of tracked cards.
-- Add cards by entering their set name, card name,
-  and card number.
-- Optionally provide a custom PriceCharting URL.
-- Remove tracked cards without deleting their historical
-  pricing data.
-- Permanently delete historical pricing data for
-  selected cards.
-
-### Card Analysis
-
-- Select an analyzed card from the dropdown menu.
-- View its latest historical price.
-- View linear and weighted linear regression predictions
-  for 30, 90, and 180 days.
-- View a graph comparing historical pricing data with
-  both regression models.
-
-### Market Overview
-
-- View the total number of successfully analyzed cards.
-- View projected percentage changes for 30, 90,
-  and 180 days.
-- Compare linear and weighted linear regression
-  market predictions.
-
-### Collecting Pricing Data
-
-The Collect Pricing Data button initiates the scraping
-process in a background thread, allowing the GUI to remain
-responsive.
-
-A progress bar and status message display the progress
-of the scraping operation. Card management operations
-and analysis tabs are temporarily disabled to prevent
-interference with data collection.
 
 
 
@@ -157,49 +89,6 @@ interference with data collection.
 | `README.md` | Project documentation. |
 
 
-
-
-## Data Collection
-
-Historical pricing data is collected from PriceCharting
-for ungraded Pokémon cards.
-
-The application implements the following measures to
-reduce unnecessary requests:
-
-- Checks whether historical pricing data already exists
-  for the current calendar month before scraping a card.
-- Waits 10 seconds between successive scraping requests.
-- Prevents duplicate historical pricing records.
-- Terminates scraping when access is forbidden, rate
-  limiting occurs, or certain request errors are encountered.
-
-Historical pricing data is stored locally in
-`price_history.csv` and is not distributed with this
-repository.
-
-Data source: https://www.pricecharting.com/
-
-
-
-
-## Limitations
-
-- Regression predictions are estimates based on historical
-  pricing trends and do not guarantee future card values.
-- Market predictions represent the analyzed collection
-  of cards rather than the entire Pokémon card market.
-- Predictions are calculated relative to the most recent
-  available historical pricing date.
-- Changes to PriceCharting's website structure may affect
-  the application's ability to extract pricing data.
-- Cards must have sufficient historical pricing data
-  to perform regression calculations.
-- Inconsistent card naming may result in duplicate
-  analysis entries under certain circumstances.
-- Automatically generated URLs may not match every card's
-  PriceCharting URL. Users can manually provide a URL
-  when necessary.
 
 This application is intended for educational purposes
 and is not intended to provide financial advice.
